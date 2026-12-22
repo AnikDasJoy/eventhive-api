@@ -10,6 +10,7 @@ const eventSelect = `
   JOIN users u ON u.id = e.organizer_id
 `;
 
+//implement event creation, retrieval, update, and deletion
 export const createEvent = async (req: Request, res: Response) => {
   const { title, description, total_seats, price } = req.body;
   if (
