@@ -5,6 +5,7 @@ import { eventRoute } from "./modules/events/events.route.js";
 import { bookingRoute } from "./modules/bookings/bookings.route.js";
 import { globalErrorHandler } from "./middleware/globalErrorHandler.js";
 
+//API routes
 const app: Application = express();
 app.use(cors());
 app.use(express.json());
