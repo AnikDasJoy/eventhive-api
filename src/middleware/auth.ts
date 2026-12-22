@@ -5,7 +5,9 @@ import { pool } from "../config/db.js";
 
 type Role = "attendee" | "organizer";
 
-export const auth = (...roles: Role[]) =>
+//add role-based authentication middleware
+export const auth =
+  (...roles: Role[]) =>
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const header = req.headers.authorization;
