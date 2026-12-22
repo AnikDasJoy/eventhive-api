@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { pool } from "../../config/db.js";
 import { sendResponse } from "../../utils/sendResponse.js";
 
+//implement transactional ticket booking
 export const bookTicket = async (req: Request, res: Response) => {
   const { event_id, tickets_booked } = req.body;
   if (
