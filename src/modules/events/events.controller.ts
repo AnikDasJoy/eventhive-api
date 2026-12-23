@@ -3,19 +3,22 @@ import { pool } from "../../config/db.js";
 import { sendResponse } from "../../utils/sendResponse.js";
 
 const eventSelect = `
-  SELECT e.id, e.title, e.description, 
+  SELECT e.id, e.title, e.description, e.category, e.date, e.location,
          e.total_seats, e.available_seats, e.ticket_price AS price,
-         e.organizer_id, e.created_at, e.updated_at
+         e.organizer_id, e.created_at, e.updated_at,
+
   FROM events e
   JOIN users u ON u.id = e.organizer_id
 `;
 
-//implement event creation, retrieval, update, and deletion
 export const createEvent = async (req: Request, res: Response) => {
-  const { title, description, total_seats, price } = req.body;
+  const { title, description, category, date, location, total_seats, price } =
+    req.body;
   if (
     !title ||
     !description ||
+    !category ||
+    !date ||
     !location ||
     !Number.isInteger(total_seats) ||
     total_seats < 1 ||
@@ -33,11 +36,20 @@ export const createEvent = async (req: Request, res: Response) => {
   }
 
   const result = await pool.query(
-    `INSERT INTO events (organizer_id,title,description,total_seats,available_seats,ticket_price)
+    `INSERT INTO events (organizer_id,title,description,category,date,location,total_seats,available_seats,ticket_price)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$7,$8)
-     RETURNING id,title,description,total_seats,available_seats,
+     RETURNING id,title,description,category,date,location,total_seats,available_seats,
                ticket_price AS price,organizer_id,created_at,updated_at`,
-    [req.user!.id, title, description, total_seats, price],
+    [
+      req.user!.id,
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      price,
+    ],
   );
   return sendResponse(
     res,
@@ -110,6 +122,9 @@ export const updateEvent = async (req: Request, res: Response) => {
   const columns: Record<string, string> = {
     title: "title",
     description: "description",
+    category: "category",
+    date: "date",
+    location: "location",
     total_seats: "total_seats",
     price: "ticket_price",
   };
@@ -198,7 +213,7 @@ export const updateEvent = async (req: Request, res: Response) => {
   const result = await pool.query(
     `UPDATE events SET ${set.join(", ")},available_seats=$${values.length - 1},updated_at=NOW()
      WHERE id=$${values.length}
-     RETURNING id,title,description,total_seats,available_seats,
+     RETURNING id,title,description,category,date,location,total_seats,available_seats,
                ticket_price AS price,organizer_id,created_at,updated_at`,
     values,
   );

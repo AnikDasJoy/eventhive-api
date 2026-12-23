@@ -2,7 +2,6 @@ import type { Request, Response } from "express";
 import { pool } from "../../config/db.js";
 import { sendResponse } from "../../utils/sendResponse.js";
 
-//implement transactional ticket booking
 export const bookTicket = async (req: Request, res: Response) => {
   const { event_id, tickets_booked } = req.body;
   if (
@@ -74,7 +73,6 @@ export const bookTicket = async (req: Request, res: Response) => {
       );
     }
 
-    // add booking retrieval and cancellation
     const totalPrice = Number(record.ticket_price) * tickets_booked;
     const booking = await client.query(
       `INSERT INTO bookings (user_id,event_id,booked_seats,ticket_price,status)
@@ -107,7 +105,7 @@ export const getMyBookings = async (req: Request, res: Response) => {
   const result = await pool.query(
     `SELECT b.id,b.event_id,b.user_id AS attendee_id,b.booked_seats AS tickets_booked,
             b.ticket_price AS total_price,b.status,b.created_at,b.updated_at,
-            e.title AS event_title,
+            e.title AS event_title,e.location,e.date,e.category
      FROM bookings b JOIN events e ON e.id=b.event_id
      WHERE b.user_id=$1 ORDER BY b.created_at DESC`,
     [req.user!.id],
