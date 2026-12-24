@@ -108,3 +108,9 @@ npm start
 
 The deployed API is available at:
 https://eventhive-api-blush.vercel.app/
+
+### interview video link:
+
+### 1. JWT Authentication Flow: https://drive.google.com/file/d/1LSUU_O4v7x4-9QYutMOCZNfUVMLimowz/view?usp=sharing
+
+### 2. Role-Based Authorization: https://drive.google.com/file/d/1aZ9uqPXu4zswRMS3WczfZXcKU77D1TSg/view?usp=sharing

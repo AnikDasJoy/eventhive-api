@@ -5,7 +5,7 @@ import { sendResponse } from "../../utils/sendResponse.js";
 const eventSelect = `
   SELECT e.id, e.title, e.description, e.category, e.date, e.location,
          e.total_seats, e.available_seats, e.ticket_price AS price,
-         e.organizer_id, e.created_at, e.updated_at,
+         e.organizer_id, e.created_at, e.updated_at
 
   FROM events e
   JOIN users u ON u.id = e.organizer_id
