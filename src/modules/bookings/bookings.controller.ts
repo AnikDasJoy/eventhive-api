@@ -148,7 +148,7 @@ export const cancelBooking = async (req: Request, res: Response) => {
         false,
         "Forbidden",
         undefined,
-        "Only the attendee can cancel this booking",
+        "booking belongs to another user",
       );
     }
     if (record.status === "cancelled") {
