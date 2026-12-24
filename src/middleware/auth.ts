@@ -37,7 +37,7 @@ export const auth =
         return res.status(403).json({
           success: false,
           message: "Forbidden",
-          error: "caller is not an organizer",
+          error: "not the owner",
         });
       }
 
